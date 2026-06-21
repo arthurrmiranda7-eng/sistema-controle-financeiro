@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Financeiro</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Sistema Financeiro</h1>
+        <button id="olhinho" style="background:none; border: none; color: white; cursor: pointer; font-size: 20px;">👁</button>
+    </header>
+
+    <main>
+
+        <!-- TELA PRINCIPAL -->
+        <div class="main-grid">
+
+            <!-- COLUNA ESQUERDA -->
+            <div class="col-esquerda">
+
+                <!-- SALDO -->
+                <section class="card saldo-card" id="card-saldo">
+                    <h2>Saldo Atual</h2>
+                    <p id="valor-saldo">R$ 0,00</p>
+                </section>
+
+                <!-- FORMULÁRIO -->
+                <section class="card form-card">
+                    <h2>Adicionar Transação</h2>
+                    <form id="form-transacao">
+                        <input type="text" id="descricao" placeholder="Descrição" required>
+                        <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+                        <select id="categoria" required>
+                            <option value="" disabled selected>Categoria</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="salario">Salário</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="saude">Saúde</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                        <select id="tipo">
+                            <option value="entrada">Entrada</option>
+                            <option value="saida">Saída</option>
+                        </select>
+                        <button type="submit">Adicionar</button>
+                    </form>
+                </section>
+
+                <!-- FILTROS -->
+                <section class="card filtro-card">
+                    <h2>Filtros</h2>
+                    <div class="filtros-container">
+                        <select id="filtro-mes">
+                            <option value="">Todos os meses</option>
+                            <option value="01">Janeiro</option>
+                            <option value="02">Fevereiro</option>
+                            <option value="03">Março</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Maio</option>
+                            <option value="06">Junho</option>
+                            <option value="07">Julho</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+			<select id="filtro-ano">
+			    <option value="">Todos os anos</option>
+			    <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+			    <option value="2014">2014</option>
+                            <option value="2013">2013</option>
+                            <option value="2012">2012</option>
+                            <option value="2011">2011</option>
+                            <option value="2010">2010</option>
+                            <option value="2009">2009</option>
+                            <option value="2008">2008</option>
+                            <option value="2007">2007</option>
+                            <option value="2006">2006</option>
+                            <option value="2005">2005</option>
+                            <option value="2004">2004</option>
+                            <option value="2003">2003</option>
+			    <option value="2002">2002</option>
+                            <option value="2001">2001</option>
+                            <option value="2000">2000</option>
+			</select>
+
+
+
+                        <select id="filtro-tipo">
+                            <option value="">Entrada e Saída</option>
+                            <option value="entrada">Somente Entradas</option>
+                            <option value="saida">Somente Saídas</option>
+                        </select>
+                        <select id="filtro-categoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="salario">Salário</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="saude">Saúde</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- RELATÓRIO -->
+                <section class="card relatorio-card">
+    <h2>Relatório Mensal</h2>
+    <div class="relatorio-boxes">
+        <div class="box entrada-box">
+            <h3>Entradas</h3>
+            <p id="relatorio-entradas">R$ 0,00</p>
+        </div>
+        <div class="box saida-box">
+            <h3>Saídas</h3>
+            <p id="relatorio-saidas">R$ 0,00</p>
+        </div>
+        <div class="box saldo-box">
+            <h3>Saldo</h3>
+            <p id="relatorio-saldo">R$ 0,00</p>
+        </div>
+    </div>
+</section>
+
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <div class="col-direita">
+
+                <!-- DASHBOARD -->
+                <section class="card dashboard-card">
+                    <h2>Dashboard</h2>
+                    <div class="dashboard-resumo">
+                        <div class="box">
+                            <h3>Total de Entradas</h3>
+                            <p id="dash-entradas">R$ 0,00</p>
+                        </div>
+                        <div class="box">
+                            <h3>Total de Saídas</h3>
+                            <p id="dash-saidas">R$ 0,00</p>
+                        </div>
+                        <div class="box">
+                            <h3>Saldo Geral</h3>
+                            <p id="dash-saldo">R$ 0,00</p>
+                        </div>
+                    </div>
+                    <canvas id="graficoPizza"></canvas>
+                    <canvas id="graficoBarras"></canvas>
+                </section>
+
+            </div>
+
+            <!-- CARD COFRE FULL-WIDTH -->
+            <section class="card card-cofre" id="card-cofre">
+                <h2>Cofre</h2>
+                <div class="cofre-conteudo">
+                    <p id="valor-cofre">R$ 0,00 guardados</p>
+                </div>
+            </section>
+
+	   <!-- CARD INVESTIMENTO FULL-WIDTH -->
+	   <section class="card card-investimento" id="card-investimentos">
+   	       <h2>Investimentos</h2>
+    	       <div class="investimento-conteudo">
+        	    <p id="valor-investido">R$ 0,00 investidos</p>
+                    <small id="rendimento-investimento">Rendimento: R$ 0,00</small>
+		    <small id="tempo-investimento"></small>
+               </div>
+           </section>	
+
+        </div>
+
+        <!-- TELA DE TRANSAÇÕES -->
+        <div class="tela-transacoes" style="display:none;">
+            <section class="card lista-card full-card">
+                <h2>Transações</h2>
+                <ul id="transacoes"></ul>
+                <button id="voltar">Voltar</button>
+            </section>
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL COFRE -->
+<div class="modal-cofre" id="modal-cofre" style="display:none;">
+    <div class="modal-conteudo">
+        <h2>Cofre</h2>
+        <input type="number" id="input-cofre" placeholder="Digite o valor" min="0" step="0.01">
+        <div class="modal-botoes">
+            <button id="btn-adicionar-cofre">Adicionar</button>
+            <button id="btn-retirar-cofre">Retirar</button>
+            <button id="btn-fechar-cofre">Cancelar</button>
+        </div>
+        <p id="erro-cofre" style="color:#ff4d4d; margin-top:10px; display:none;"></p>
+    </div>
+</div>
+
+<!-- MODAL INVESTIMENTO -->
+<div id="modal-investimento" class="modal-cofre" style="display: none;">
+    <div class="modal-conteudo">
+        <h2>Investir</h2>
+
+        <input 
+            type="number" 
+            id="valorInvestimento" 
+            placeholder="Valor para investir"
+            min="0"
+            step="0.01"
+        >
+	
+	<select id="tipoInvestimento">
+    <option value="cdb">CDB</option>
+</select>
+
+<input 
+    type="number" 
+    id="taxaInvestimento" 
+    placeholder="Taxa mensal (ex: 0.08)"
+    min="0"
+    step="0.001"
+>
+
+        <div class="modal-botoes">
+            <button id="confirmarInvestimento">Confirmar</button>
+            <button id="retirarInvestimento">Retirar</button>
+	    <button id="cancelarInvestimento">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
